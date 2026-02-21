@@ -1,0 +1,20 @@
+<div class="note-form" [class.expanded]="isExpanded">
+  <input [(ngModel)]="noteTitle" placeholder="Título" *ngIf="isExpanded" class="title-input">
+
+  <div class="items-list" *ngIf="isExpanded">
+    <div *ngFor="let item of tempItems; let i = index" class="item-row">
+      <input type="checkbox" [(ngModel)]="item.completed">
+      <input [(ngModel)]="item.text" class="item-input">
+      <button type="button" class="btn-remove" (click)="removeItem(i)">&times;</button>
+    </div>
+    <div class="new-item">
+      <input [(ngModel)]="newItemText" (keyup.enter)="addItem()" placeholder="Item da lista">
+    </div>
+  </div>
+
+  <textarea *ngIf="!isExpanded" (click)="isExpanded = true" placeholder="Criar uma lista..."></textarea>
+
+  <div class="actions" *ngIf="isExpanded">
+    <button (click)="saveList()">Concluído</button>
+  </div>
+</div>

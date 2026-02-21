@@ -1,0 +1,7 @@
+<div class="card">
+  <h3>{{ note.title }}</h3>
+  <div class="todo-item" *ngFor="let item of note.items">
+    <input [id]="item.id" type="checkbox" [checked]="item.completed" (change)="onToggle(item.id)">
+    <label [htmlFor]="item.id" [class.done]="item.completed">{{ item.text }}</label>
+  </div>
+</div>
