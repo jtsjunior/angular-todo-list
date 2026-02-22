@@ -29,6 +29,11 @@
   margin: 0;
 }
 
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 button {
   background: transparent;
   border: 0;
@@ -37,8 +42,6 @@ button {
   padding: 8px 16px;
   cursor: pointer;
   border-radius: 4px;
-  margin: 18px 0 0 0;
-  float: right;
 }
 
 button:hover {

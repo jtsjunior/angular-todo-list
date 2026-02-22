@@ -17,4 +17,8 @@ export class NoteCardComponent {
   onToggle(itemId: number) {
     this.noteService.toggleItem(this.note.id!, itemId);
   }
+
+  composeId(noteId: number, itemId: number) {
+    return `${noteId}-${itemId}`
+  }
 }

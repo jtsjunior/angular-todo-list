@@ -13,14 +13,10 @@ export class NoteService {
 
   constructor(private http: HttpClient) {}
 
-  getNotesFromApi(): Observable<Note[]> {
-    return this.http.get<Note[]>(this.apiUrl);
-  }
-
   fetchNotes() {
     this.http.get<any[]>(`${this.apiUrl}?_limit=10`).pipe(
       map(todos => [{
-        id: 1,
+        id: 999,
         title: 'Tarefas Importantes',
         isTodoList: true,
         items: todos.map(t => ({ id: t.id, text: t.title, completed: t.completed }))
@@ -38,10 +34,5 @@ export class NoteService {
     const item = note?.items.find(i => i.id === itemId);
     if (item) item.completed = !item.completed;
     this.notesSource.next([...notes]);
-  }
-
-  deleteNote(id: number) {
-    const updatedNotes = this.notesSource.value.filter(n => n.id !== id);
-    this.notesSource.next(updatedNotes);
   }
 }
